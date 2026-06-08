@@ -1,0 +1,97 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -96,
+        -64
+      ],
+      "id": "2ebd3886-2e25-4a5c-8953-1a1b3281aa37",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "locationSelection": "zipCode",
+        "zipCode": "03046"
+      },
+      "type": "n8n-nodes-base.openWeatherMap",
+      "typeVersion": 1,
+      "position": [
+        112,
+        -64
+      ],
+      "id": "41f1956d-1051-4d6d-b8a9-aa25efc4c28d",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "L4XIlE6CaTUwhBft",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        -64
+      ],
+      "id": "225aaa1c-6af5-45a4-a0d7-4971c92d6c31",
+      "name": "Send message",
+      "webhookId": "17c7a65a-f5f9-40e5-bec9-8007d766002b"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a59c43ae-b2e0-4a08-8287-b1f22b633925",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4f0616d1ba409a156ecaf234a18233877b808c8bea45ab502d36cad4092183fa"
+  },
+  "id": "8Yd3oEFCjfOCVr9o",
+  "tags": []
+}
